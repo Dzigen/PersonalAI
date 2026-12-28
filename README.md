@@ -97,6 +97,19 @@ TODO
 ### 📄 Citation
 ---
 ```
+@article{11783379,
+  author={Menschikov, Mikhail and Iskornev, Matvey and Kharitonov, Alexander and Bogdanova, Alina and Belkin, Mikhail and Lisitsyna, Ekaterina and Sosedka, Artyom and Dochkina, Victoria and Kostoev, Ruslan and Perepechkin, Ilia and Burnaev, Evgeny},
+  journal={IEEE Access}, 
+  title={PersonalAI 2.0: Enhancing Knowledge Graph Traversal/Retrieval With Planning Mechanism for Personalized LLM Agents}, 
+  year={2026},
+  volume={14},
+  number={},
+  pages={175324-175353},
+  keywords={Large language models;Memory;Cognition;Cognitive systems;Planning;Modeling;Knowledge graphs;Artificial intelligence;Retrieval augmented generation;Computational linguistics;Search planning;graph traversal approaches;GraphRAG;multiagency;question answering systems},
+  doi={10.1109/ACCESS.2026.3752108}}
+
+```
+```
 @article{11479299,
   author={Menschikov, Mikhail and Evseev, Dmitry and Dochkina, Victoria and Kostoev, Ruslan and Perepechkin, Ilia and Anokhin, Petr and Semenov, Nikita and Burnaev, Evgeny},
   journal={IEEE Access}, 
@@ -107,17 +120,6 @@ TODO
   pages={58262-58281},
   keywords={Filtering;Filters;Circuits and systems;Communication systems;Computer networks;IP networks;Mobile handsets;Telecommunications;Large language models;Artificial intelligence;GraphRAG;graph traversal approaches;knowledge graphs generation;multiagency;question answering},
   doi={10.1109/ACCESS.2026.3682941}}
-```
-```
-@misc{menschikov2026personalai20enhancingknowledge,
-      title={PersonalAI 2.0: Enhancing knowledge graph traversal/retrieval with planning mechanism for Personalized LLM Agents}, 
-      author={Mikhail Menschikov and Matvey Iskornev and Alexander Kharitonov and Alina Bogdanova and Mikhail Belkin and Ekaterina Lisitsyna and Artyom Sosedka and Victoria Dochkina and Ruslan Kostoev and Ilia Perepechkin and Evgeny Burnaev},
-      year={2026},
-      eprint={2605.13481},
-      archivePrefix={arXiv},
-      primaryClass={cs.CL},
-      url={https://arxiv.org/abs/2605.13481}, 
-}
 ```
 
 ### 🌟 Star, Cite, Collaborate

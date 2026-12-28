@@ -21,7 +21,24 @@ class LLMInferenceStat(BaseTableStucture):
     inference_elapsed_time: float  # in seconds
     timestamp: Union[None, str] = None
 
+@dataclass
+class EmbedderBatchEncodeStat(BaseTableStucture):
+    """TODO"""
+    texts_type: str # 'passage', 'query' or None
+    texts_amount: int
+    batch_size: int
+
+    min_input_tokens_amount: int
+    median_input_tokens_amount: int
+    mean_input_tokens_amount: float
+    max_input_tokens_amount: int
+    std_input_tokens_amount: float
+    
+    inference_elapsed_time: float # in seconds
+    timestamp: Union[None, str] = None
+
 
 AVAILABLE_TABLE_STRUCTURES: Dict[str, BaseTableStucture] = {
-    'LLMInferenceStat': LLMInferenceStat
+    'LLMInferenceStat': LLMInferenceStat,
+    'EmbedderBatchEncodeStat': EmbedderBatchEncodeStat
 }
