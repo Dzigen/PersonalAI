@@ -236,3 +236,12 @@ def calculate_original_dataset_stats(dataset: object, custom_funcs: Dict[str, ob
     print(compute_stats(list(map(lambda v: len(v[1]), list(set(documents))))))
     print("Documents per questions: ")
     print(compute_stats(docs_per_question))
+
+    if 'get_original_question_documents' in custom_funcs:
+        original_documents = []
+        for idx in tqdm(range(custom_funcs['get_dataset_len'](dataset))):
+            original_documents += custom_funcs['get_original_question_documents'](dataset, idx)
+        print("Original Documents (with duplications): ")
+        print(compute_stats(list(map(lambda v: len(v[1]), original_documents))))
+        print("Original Documents (w/o duplications): ")
+        print(compute_stats(list(map(lambda v: len(v[1]), list(set(original_documents))))))
