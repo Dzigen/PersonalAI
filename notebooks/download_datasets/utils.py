@@ -65,6 +65,11 @@ def preprocess_qapairs(dataset: object, accepted_documents: pd.DataFrame, max_qa
 
         question, question_type, answer, relevant_documents = custom_funcs['get_qa_info'](dataset, original_idx)
 
+        if len(relevant_documents) < 1:
+            continue
+        if len(answer) < 1:
+            continue
+
         question_hash = get_hash(question)
         if question_hash not in unique_qapairs_hashes:
             unique_qapairs_hashes.add(question_hash)
@@ -134,13 +139,21 @@ def compute_stats(numbers: List[int]) -> Dict[str, float]:
             'count': len(numbers)}
 
 def calculate_dataset_stats(qapairs_df: pd.DataFrame, relevant_documents_df: pd.DataFrame) -> Dict:
+    
+    cntxidx_to_qaidxs_map: Dict[int, List[int]] = {cntx_idx: list() for cntx_idx in relevant_documents_df['cntx_idx'].to_list()}
+    for idx in range(qapairs_df.shape[0]):
+        qa_idx = qapairs_df['qa_idx'][idx]
+        for cntx_idx in qapairs_df['cntx_ids'][idx]:
+            cntxidx_to_qaidxs_map[cntx_idx].append(qa_idx)
+
     statistics = {
         'contexts_amount': relevant_documents_df.shape[0],
         'contexts_len': compute_stats(list(map(lambda v: len(v), relevant_documents_df['context'].tolist()))),
         'qa_pairs_amount': qapairs_df.shape[0],
         'answers_len':  compute_stats(list(map(lambda v: len(v), qapairs_df['answer'].tolist()))),
         'questions_len': compute_stats(list(map(lambda v: len(v), qapairs_df['question'].tolist()))),
-        'rel_contexts_per_question': compute_stats(list(map(lambda v: len(v), qapairs_df['cntx_ids'].tolist())))
+        'rel_contexts_per_question': compute_stats(list(map(lambda v: len(v), qapairs_df['cntx_ids'].tolist()))),
+        'questions_per_contexts': compute_stats(list(map(lambda v: len(v), list(cntxidx_to_qaidxs_map.values()))))
     }
     return statistics
 
@@ -217,7 +230,9 @@ def calculate_original_dataset_stats(dataset: object, custom_funcs: Dict[str, ob
     print("Answers (w/o duplications):")
     print(compute_stats(list(map(lambda v: len(v), list(set(answers))))))
 
-    print("Documents (with duplications): ", len(documents))
-    print("Documents (w/o duplications): ", len(set(documents)))
+    print("Documents (with duplications): ")
+    print(compute_stats(list(map(lambda v: len(v[1]), documents))))
+    print("Documents (w/o duplications): ")
+    print(compute_stats(list(map(lambda v: len(v[1]), list(set(documents))))))
     print("Documents per questions: ")
     print(compute_stats(docs_per_question))
